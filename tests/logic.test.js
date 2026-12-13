@@ -44,6 +44,26 @@ test("grantReward начисляет баллы пользователю", () =>
   assert.strictEqual(logic.getBalance("user_masha"), 40);
 });
 
+test("grantReward не даёт хвалить самого себя", () => {
+  const result = logic.grantReward({
+    fromId: "user_alex",
+    userId: "user_alex",
+    amount: 10,
+    reason: "Себе",
+  });
+  assert.strictEqual(result, null);
+});
+
+test("grantReward возвращает null для несуществующих пользователей", () => {
+  const result = logic.grantReward({
+    fromId: "user_unknown",
+    userId: "user_masha",
+    amount: 10,
+    reason: "Нет пользователя",
+  });
+  assert.strictEqual(result, null);
+});
+
 test("createOrder не даёт купить при недостаточном балансе", () => {
   const result = logic.createOrder("user_dmitry", "reward_day");
   assert.ok(result.error);

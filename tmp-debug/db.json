@@ -1,0 +1,15 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "A"
+    },
+    {
+      "id": "u2",
+      "name": "B"
+    }
+  ],
+  "awards": [],
+  "rewards": [],
+  "orders": []
+}

@@ -17,6 +17,7 @@
       </div>
       <nav class="nav">
         <a href="#" class="nav-link active" data-tab="home">Главная</a>
+        <a href="#" class="nav-link" data-tab="team">Сотрудники</a>
         <a href="#" class="nav-link" data-tab="rewards">Магазин</a>
         <a href="#" class="nav-link" data-tab="leaderboard">Лидерборд</a>
         <a href="#" class="nav-link" data-tab="history">История</a>
@@ -30,8 +31,8 @@
 
   <main class="container">
     <section class="hero">
-      <h1>Поощряйте коллег просто и приятно</h1>
-      <p>Внутренние баллы, награды и корпоративный мерч — в одном приложении.</p>
+      <h1>Хвалите коллег просто и приятно</h1>
+      <p>Внутренние баллы, благодарности и корпоративные награды — в одном приложении.</p>
     </section>
 
     <section id="tab-home" class="tab">
@@ -45,13 +46,13 @@
           <div id="statRank" class="stat-value">—</div>
         </article>
         <article class="card stat-card">
-          <h3>Получено наград</h3>
+          <h3>Получено похвал</h3>
           <div id="statGrants" class="stat-value">0</div>
         </article>
       </div>
 
       <div class="card form-card">
-        <h2>Подарить баллы коллеге</h2>
+        <h2>Похвалить коллегу</h2>
         <p class="muted">Выберите, кто и кому передаёт баллы, и укажите причину.</p>
         <div class="form-grid">
           <label>От кого
@@ -61,15 +62,38 @@
             <select id="giveTo"></select>
           </label>
           <label>Сколько баллов
-            <input type="number" id="giveAmount" value="50" min="1" />
+            <input type="number" id="giveAmount" value="50" min="1" max="500" />
           </label>
           <label>За что
             <input type="text" id="giveReason" placeholder="Например: помог с задачами к дедлайну" />
           </label>
-          <button class="btn primary" id="giveSubmit">Выдать баллы</button>
+          <button class="btn primary" id="giveSubmit">Отправить похвалу</button>
         </div>
         <div id="giveResult" class="result"></div>
       </div>
+    </section>
+
+    <section id="tab-team" class="tab hidden">
+      <div class="card form-card">
+        <h2>Добавить сотрудника</h2>
+        <div class="form-grid">
+          <label>Имя
+            <input type="text" id="newUserName" placeholder="Иван Иванов" />
+          </label>
+          <label>Роль
+            <select id="newUserRole">
+              <option value="employee">Сотрудник</option>
+              <option value="manager">Руководитель</option>
+            </select>
+          </label>
+          <label>Аватар
+            <input type="text" id="newUserAvatar" placeholder="🙂" maxlength="4" />
+          </label>
+          <button class="btn primary" id="addUserSubmit">Добавить</button>
+        </div>
+        <div id="addUserResult" class="result"></div>
+      </div>
+      <div id="teamList" class="grid"></div>
     </section>
 
     <section id="tab-rewards" class="tab hidden">
@@ -83,7 +107,7 @@
     </section>
 
     <section id="tab-history" class="tab hidden">
-      <h2>История награждений</h2>
+      <h2>История похвал и заказов</h2>
       <div id="historyList" class="history"></div>
     </section>
   </main>
