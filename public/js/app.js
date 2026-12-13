@@ -193,9 +193,9 @@ function renderRewards() {
           }),
         });
         await loadAll();
-        showToast("Заказ оформлен");
+        showToast("Заказ оформлен", false, "orderResult");
       } catch (e) {
-        showToast(e.message, true);
+        showToast(e.message, true, "orderResult");
       }
     });
   });
@@ -273,8 +273,8 @@ function renderHistory() {
   list.innerHTML = all.map((item) => item.html).join("");
 }
 
-function showToast(text, isError = false) {
-  const el = $("#giveResult");
+function showToast(text, isError = false, elementId = "giveResult") {
+  const el = document.getElementById(elementId);
   if (!el) return;
   el.textContent = text;
   el.className = isError ? "result error" : "result ok";
@@ -353,9 +353,9 @@ function setupEvents() {
         $("#newUserName").value = "";
         $("#newUserAvatar").value = "";
         await loadAll();
-        showToast("Сотрудник добавлен");
+        showToast("Сотрудник добавлен", false, "addUserResult");
       } catch (e) {
-        showToast(e.message, true);
+        showToast(e.message, true, "addUserResult");
       }
     });
   }
