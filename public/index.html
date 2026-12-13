@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RewardHub — система поощрений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <span class="logo-mark">🎁</span>
+        <span>RewardHub</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link active" data-tab="home">Главная</a>
+        <a href="#" class="nav-link" data-tab="rewards">Магазин</a>
+        <a href="#" class="nav-link" data-tab="leaderboard">Лидерборд</a>
+        <a href="#" class="nav-link" data-tab="history">История</a>
+      </nav>
+      <div class="user-block">
+        <select id="currentUserSelect" class="user-select"></select>
+        <span id="currentUserBalance" class="balance">0 🪙</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Поощряйте коллег просто и приятно</h1>
+      <p>Внутренние баллы, награды и корпоративный мерч — в одном приложении.</p>
+    </section>
+
+    <section id="tab-home" class="tab">
+      <div class="cards-grid">
+        <article class="card stat-card">
+          <h3>Твой баланс</h3>
+          <div id="statBalance" class="stat-value">0 🪙</div>
+        </article>
+        <article class="card stat-card">
+          <h3>Место в рейтинге</h3>
+          <div id="statRank" class="stat-value">—</div>
+        </article>
+        <article class="card stat-card">
+          <h3>Получено наград</h3>
+          <div id="statGrants" class="stat-value">0</div>
+        </article>
+      </div>
+
+      <div class="card form-card">
+        <h2>Подарить баллы коллеге</h2>
+        <p class="muted">Выберите, кто и кому передаёт баллы, и укажите причину.</p>
+        <div class="form-grid">
+          <label>От кого
+            <select id="giveFrom"></select>
+          </label>
+          <label>Кому
+            <select id="giveTo"></select>
+          </label>
+          <label>Сколько баллов
+            <input type="number" id="giveAmount" value="50" min="1" />
+          </label>
+          <label>За что
+            <input type="text" id="giveReason" placeholder="Например: помог с задачами к дедлайну" />
+          </label>
+          <button class="btn primary" id="giveSubmit">Выдать баллы</button>
+        </div>
+        <div id="giveResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="tab-rewards" class="tab hidden">
+      <h2>Магазин наград</h2>
+      <div id="rewardsGrid" class="grid"></div>
+    </section>
+
+    <section id="tab-leaderboard" class="tab hidden">
+      <h2>Лидерборд</h2>
+      <div id="leaderboardList" class="leaderboard"></div>
+    </section>
+
+    <section id="tab-history" class="tab hidden">
+      <h2>История награждений</h2>
+      <div id="historyList" class="history"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">RewardHub — учебный дипломный проект</div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
