@@ -1,0 +1,21 @@
+{
+  "name": "rewardhub",
+  "version": "1.0.0",
+  "description": "RewardHub - корпоративная система поощрений сотрудников",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/logic.test.js"
+  },
+  "keywords": [
+    "reward",
+    "gamification",
+    "corporate"
+  ],
+  "author": "krieshka228",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
